@@ -2,7 +2,7 @@
 name: talooner-qa-onboard
 description: Onboard the current repository to Talooner QA — interview the user, wire the app's test-only /__qa hooks, write the .talooner/qa/ catalog (config.yaml and blocks/<area>/*.feature), a roles guide, and the GitLab CI or GitHub Actions jobs that compose and run a PR's browser scenarios, verify the catalog with the pinned runner image, and prepare a draft PR/MR. Use when the user asks to onboard this repo to Talooner QA, set up QA blocks, or add browser QA to Talooner reviews.
 metadata:
-  version: 1.3.0
+  version: 1.3.1
   runner_version: 1.4.0
   qa_version: 0.0.11
 ---
