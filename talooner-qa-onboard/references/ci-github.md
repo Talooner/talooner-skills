@@ -31,7 +31,7 @@ then composes and runs in the same job: both steps see the same app.
           key: qa-${{ github.event.pull_request.number }}-${{ github.sha }}
           restore-keys: qa-${{ github.event.pull_request.number }}-
       - name: validate the catalog
-        run: docker run --rm -v "$PWD:/repo" -w /repo --entrypoint talooner-qa ghcr.io/talooner/talooner-runner:1.3.2 catalog validate
+        run: docker run --rm -v "$PWD:/repo" -w /repo --entrypoint talooner-qa ghcr.io/talooner/talooner-runner:1.4.0 catalog validate
       - name: compose
         run: |
           # shellcheck disable=SC2046 # one -e per GITHUB_* name: the PR, the run and the token
@@ -41,7 +41,7 @@ then composes and runs in the same job: both steps see the same app.
             -e TALOONER_PROVIDER=github -e TALOONER_LICENSE_KEY -e ANTHROPIC_API_KEY -e TALOONER_MODEL \
             -e CDM_URL -e CDM_TOKEN \
             -e TALOONER_QA_PREVIEW_URL -e TALOONER_QA_HOOK_TOKEN -e TALOONER_QA_CACHE_DIR \
-            ghcr.io/talooner/talooner-runner:1.3.2 qa --out qa-out --unclear yes
+            ghcr.io/talooner/talooner-runner:1.4.0 qa --out qa-out --unclear yes
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TALOONER_LICENSE_KEY: ${{ secrets.TALOONER_LICENSE_KEY }}
@@ -53,7 +53,7 @@ then composes and runs in the same job: both steps see the same app.
         run: |
           docker run --rm --network host -v "$PWD:/repo" -w /repo \
             -e TALOONER_QA_PREVIEW_URL -e TALOONER_QA_HOOK_TOKEN \
-            ghcr.io/talooner/talooner-qa:0.0.10 run --fail
+            ghcr.io/talooner/talooner-qa:0.0.11 run --fail
       - uses: actions/upload-artifact@v4
         if: always()
         with:

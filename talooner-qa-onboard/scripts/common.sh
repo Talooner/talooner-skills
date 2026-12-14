@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-RUNNER_VERSION="1.3.2"
-QA_VERSION="0.0.10"
+RUNNER_VERSION="1.4.0"
+QA_VERSION="0.0.11"
 RUNNER_IMAGE="ghcr.io/talooner/talooner-runner:${RUNNER_VERSION}"
 QA_IMAGE="ghcr.io/talooner/talooner-qa:${QA_VERSION}"
 export RUNNER_VERSION QA_VERSION RUNNER_IMAGE QA_IMAGE

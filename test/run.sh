@@ -171,14 +171,14 @@ make_repo "$ROOT/test/fixtures/clean-repo" "$TMP/gitlab-needs"
 cat > "$TMP/gitlab-needs/.gitlab-ci.yml" <<'YAML'
 talooner-rules:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   script:
     - tln test .talooner/
 
 talooner-review:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   needs: [talooner-rules, test, lint]
   variables:
@@ -293,7 +293,7 @@ rm -f "$TMP/gitlab-ci/.github/workflows/talooner.yml"
 cat > "$TMP/gitlab-ci.yml" <<'YAML'
 talooner-command:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   rules:
     - if: $CI_PIPELINE_SOURCE == "trigger"
@@ -302,14 +302,14 @@ talooner-command:
 
 talooner-rules:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   script:
     - tln test .talooner/
 
 talooner-review:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2-gh
+    name: ghcr.io/talooner/talooner-runner:1.4.0-gh
     entrypoint: [""]
   needs: [talooner-rules]
   script:
@@ -439,7 +439,7 @@ qa_commit no-guide
 expect_qa no-guide 1 'guide docs/guides/roles.md does not exist'
 
 qa_repo latest-image
-perl -pi -e 's/talooner-qa:0\.0\.10/talooner-qa:latest/' "$TMP/qa-latest-image/.gitlab-ci.yml"
+perl -pi -e 's/talooner-qa:0\.0\.11/talooner-qa:latest/' "$TMP/qa-latest-image/.gitlab-ci.yml"
 qa_commit latest-image
 expect_qa latest-image 1 ':latest Talooner image'
 

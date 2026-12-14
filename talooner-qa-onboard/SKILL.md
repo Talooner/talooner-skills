@@ -3,8 +3,8 @@ name: talooner-qa-onboard
 description: Onboard the current repository to Talooner QA — interview the user, wire the app's test-only /__qa hooks, write the .talooner/qa/ catalog (config.yaml and blocks/<area>/*.feature), a roles guide, and the GitLab CI or GitHub Actions jobs that compose and run a PR's browser scenarios, verify the catalog with the pinned runner image, and prepare a draft PR/MR. Use when the user asks to onboard this repo to Talooner QA, set up QA blocks, or add browser QA to Talooner reviews.
 metadata:
   version: 1.3.0
-  runner_version: 1.3.2
-  qa_version: 0.0.10
+  runner_version: 1.4.0
+  qa_version: 0.0.11
 ---
 
 # Onboard a repository to Talooner QA
@@ -51,8 +51,8 @@ folder.
   to commit or stash.
 - Do not read source files before the analysis-consent step.
 - Do not claim success until `"$SKILL_DIR/scripts/verify.sh" --strict` passes.
-- Pin `ghcr.io/talooner/talooner-runner:1.3.2` for compose and
-  `ghcr.io/talooner/talooner-qa:0.0.10` for run, never `latest`.
+- Pin `ghcr.io/talooner/talooner-runner:1.4.0` for compose and
+  `ghcr.io/talooner/talooner-qa:0.0.11` for run, never `latest`.
 - Never invent a page, role or seed name. Blocks use only the names the app's
   hooks answer (`/__qa/pages`, `/__qa/roles`, `/__qa/seeds`), or names the user
   confirms the hooks will answer once wired.

@@ -78,7 +78,7 @@ talooner-qa:
       - qa-out/
 ```
 
-- `.talooner_base` is the review's template: `ghcr.io/talooner/talooner-runner:1.3.2`
+- `.talooner_base` is the review's template: `ghcr.io/talooner/talooner-runner:1.4.0`
   with `entrypoint: [""]`, the license, model and decision-model variables. If the
   repository has none, give the job `image:` and those variables directly.
 - `--unclear yes` lets the pipeline answer questions compose could not settle;
@@ -94,7 +94,7 @@ talooner-qa-run:
   extends: .qa-app
   stage: qa-run
   image:
-    name: ghcr.io/talooner/talooner-qa:0.0.10
+    name: ghcr.io/talooner/talooner-qa:0.0.11
     entrypoint: [""]
   needs: [build_image, talooner-qa]
   variables:

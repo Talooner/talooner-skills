@@ -23,7 +23,7 @@ talooner-qa:
   extends: .qa-app
   stage: qa
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   variables:
     TALOONER_PROVIDER: gitlab
@@ -44,7 +44,7 @@ talooner-qa-run:
   extends: .qa-app
   stage: qa-run
   image:
-    name: ghcr.io/talooner/talooner-qa:0.0.10
+    name: ghcr.io/talooner/talooner-qa:0.0.11
     entrypoint: [""]
   needs: [talooner-qa]
   script:
