@@ -171,14 +171,14 @@ make_repo "$ROOT/test/fixtures/clean-repo" "$TMP/gitlab-needs"
 cat > "$TMP/gitlab-needs/.gitlab-ci.yml" <<'YAML'
 talooner-rules:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   script:
     - tln test .talooner/
 
 talooner-review:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   needs: [talooner-rules, test, lint]
   variables:
@@ -293,7 +293,7 @@ rm -f "$TMP/gitlab-ci/.github/workflows/talooner.yml"
 cat > "$TMP/gitlab-ci.yml" <<'YAML'
 talooner-command:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   rules:
     - if: $CI_PIPELINE_SOURCE == "trigger"
@@ -302,14 +302,14 @@ talooner-command:
 
 talooner-rules:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2
+    name: ghcr.io/talooner/talooner-runner:1.4.0
     entrypoint: [""]
   script:
     - tln test .talooner/
 
 talooner-review:
   image:
-    name: ghcr.io/talooner/talooner-runner:1.3.2-gh
+    name: ghcr.io/talooner/talooner-runner:1.4.0-gh
     entrypoint: [""]
   needs: [talooner-rules]
   script:
@@ -334,12 +334,12 @@ expect_verify gitlab-missing-model "$TMP/gitlab-missing-model" 1
 
 key=$(make_key 86400 "ai_review")
 out=$(TALOONER_LICENSE_KEY="$key" "$DECODE" 2>/dev/null) && rc=0 || rc=$?
-if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^ai_review=yes$' && printf '%s' "$out" | grep -q '^expired=no$'; then
+if [ "$rc" -eq 0 ] && grep -q '^ai_review=yes$' <<<"$out" && grep -q '^expired=no$' <<<"$out"; then
   pass "decode valid with AI review"
 else
   bad "decode valid with AI review (exit $rc)"
 fi
-if printf '%s' "$out" | grep -q 'marker@example.com' || printf '%s' "$out" | grep -q "$key"; then
+if grep -q 'marker@example.com' <<<"$out" || grep -q "$key" <<<"$out"; then
   bad "decode printed private payload"
 else
   pass "decode prints no payload"
@@ -347,7 +347,7 @@ fi
 
 key=$(make_key 86400 "qa")
 out=$(TALOONER_LICENSE_KEY="$key" "$DECODE" 2>/dev/null) && rc=0 || rc=$?
-if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^ai_review=no$'; then
+if [ "$rc" -eq 0 ] && grep -q '^ai_review=no$' <<<"$out"; then
   pass "decode valid without AI review"
 else
   bad "decode valid without AI review (exit $rc)"
@@ -355,7 +355,7 @@ fi
 
 key=$(make_key -3600 "ai_review")
 out=$(TALOONER_LICENSE_KEY="$key" "$DECODE" 2>/dev/null) && rc=0 || rc=$?
-if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^expired=yes$'; then
+if [ "$rc" -eq 0 ] && grep -q '^expired=yes$' <<<"$out"; then
   pass "decode expired"
 else
   bad "decode expired (exit $rc)"
@@ -439,7 +439,7 @@ qa_commit no-guide
 expect_qa no-guide 1 'guide docs/guides/roles.md does not exist'
 
 qa_repo latest-image
-perl -pi -e 's/talooner-qa:0\.0\.10/talooner-qa:latest/' "$TMP/qa-latest-image/.gitlab-ci.yml"
+perl -pi -e 's/talooner-qa:0\.0\.11/talooner-qa:latest/' "$TMP/qa-latest-image/.gitlab-ci.yml"
 qa_commit latest-image
 expect_qa latest-image 1 ':latest Talooner image'
 
