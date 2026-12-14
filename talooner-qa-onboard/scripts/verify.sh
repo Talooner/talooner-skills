@@ -42,7 +42,7 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   if [ "$code" -ne 0 ]; then
     printf '%s\n' "$out"
     bad "talooner-qa catalog validate"
-  elif printf '%s\n' "$out" | grep -q 'no blocks'; then
+  elif grep -q 'no blocks' <<<"$out"; then
     printf '%s\n' "$out"
     bad "talooner-qa catalog validate sees no blocks (with Docker Desktop, share the repository's folder)"
   else
@@ -110,7 +110,7 @@ if [ -f Gemfile ] && grep -q 'talooner-qa-rails' Gemfile; then
     pass "talooner-qa-rails is in a group"
   fi
   if grep -q 'TaloonerQa::Engine' config/routes.rb 2>/dev/null; then
-    if grep 'TaloonerQa::Engine' config/routes.rb | grep -q 'enabled?'; then
+    if grep -q 'enabled?' < <(grep 'TaloonerQa::Engine' config/routes.rb); then
       pass "the engine is mounted behind TaloonerQa.enabled?"
     else
       bad "config/routes.rb mounts TaloonerQa::Engine without TaloonerQa.enabled?"
