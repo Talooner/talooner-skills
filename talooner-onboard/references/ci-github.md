@@ -91,6 +91,13 @@ Add the chosen model:
   `TALOONER_MODEL: ${{ vars.TALOONER_MODEL }}`.
 - OpenAI-compatible: `TALOONER_MODEL_BASE_URL`, `TALOONER_MODEL`,
   `TALOONER_MODEL_API_KEY`.
+- OpenCode Go: `TALOONER_MODEL_BASE_URL: https://opencode.ai/inference/go/openai/v1`,
+  `TALOONER_MODEL: ${{ vars.TALOONER_MODEL }}` (a paid Go model id, e.g.
+  `deepseek-v4.1-flash`), `TALOONER_MODEL_API_KEY: ${{ secrets.TALOONER_MODEL_API_KEY }}`,
+  and `TALOONER_MODEL_HEADERS: x-opencode-session=talooner-${{ github.repository }}-${{ github.run_id }}`.
+  The header is required or the endpoint returns HTTP 400; the snippet does not
+  include it, so add it to the review job's env. Keep the `/go` path in the base
+  URL: `/openai` bills workspace balance instead of the subscription.
 
 Use the provider's exact model id. Do not infer it from another provider's
 catalog; the runner's config check does not call the model.
@@ -112,8 +119,9 @@ Secrets:
 
 Variables:
 
-- `TALOONER_MODEL_BASE_URL` (OpenAI-compatible only)
+- `TALOONER_MODEL_BASE_URL` (OpenAI-compatible and OpenCode Go)
 - `TALOONER_MODEL`
+- `TALOONER_MODEL_HEADERS` (OpenCode Go only; set the per-run value in the job env)
 - `CDM_URL`
 - `CDM_MODEL` (optional)
 - `TALOONER_CDM_MIN_CONFIDENCE` (optional; default 0.9)

@@ -80,6 +80,14 @@ Read the legacy rules, propose a merge, and migrate them. `doctor.sh` reports
 
 ## AI review
 
+- OpenCode Go returns HTTP 400 — `TALOONER_MODEL_HEADERS` is missing or empty.
+  Set `x-opencode-session=<per-run id>` on the review job.
+- OpenCode Go returns HTTP 403 on a model — free-tier models are only for
+  OpenCode's own client. Use a paid Go model id from
+  `https://opencode.ai/inference/go/v1/models`.
+- OpenCode Go charges workspace balance instead of the subscription — the base
+  URL uses `/inference/openai`. Change it to
+  `https://opencode.ai/inference/go/openai/v1`.
 - No inline comment, ever — `.talooner/architecture.yaml` maps no changed code
   unit, or the unit has no `doc_ref`. Without both, the model reads nothing.
 - `verify.sh` warns "rules-only" — the entry has no `doc_ref`, so it creates a
@@ -112,6 +120,8 @@ Read the legacy rules, propose a merge, and migrate them. `doctor.sh` reports
 ## Decision model
 
 - `CDM_URL` without `CDM_TOKEN` (or the reverse) — set both.
+- Providers: [SubQ](https://subq.ai/) (`https://api.subq.ai/v1/systemone`) or
+  [Jev](https://typesafe.ai/) (`https://api.typesafe.ai/v1/systemone`).
 - A decision rule never fires — check `pr.risk_certainty`; the gate is 0.85.
 - A failed decision returns `chosen: "error"` and certainty 0, so confident rules
   do not fire. Add a rule that handles the error if the user wants one.

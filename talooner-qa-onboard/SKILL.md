@@ -2,7 +2,7 @@
 name: talooner-qa-onboard
 description: Onboard the current repository to Talooner QA — interview the user, wire the app's test-only /__qa hooks, write the .talooner/qa/ catalog (config.yaml and blocks/<area>/*.feature), a roles guide, and the GitLab CI or GitHub Actions jobs that compose and run a PR's browser scenarios, verify the catalog with the pinned runner image, and prepare a draft PR/MR. Use when the user asks to onboard this repo to Talooner QA, set up QA blocks, or add browser QA to Talooner reviews.
 metadata:
-  version: 1.3.1
+  version: 1.4.0
   runner_version: 1.4.0
   qa_version: 0.0.11
 ---
@@ -199,7 +199,8 @@ Never delete a block or a check to make it pass.
 ## Step 9 — variables checklist
 
 Names only. Compose reuses the review's: `TALOONER_LICENSE_KEY`, the model key,
-`TALOONER_MODEL`, `CDM_URL`, `CDM_TOKEN`, the forge token. QA adds:
+`TALOONER_MODEL_BASE_URL`, `TALOONER_MODEL`, `TALOONER_MODEL_HEADERS`,
+`CDM_URL`, `CDM_TOKEN`, the forge token. QA adds:
 
 - `TALOONER_QA_PREVIEW_URL` — the app as the jobs reach it.
 - `TALOONER_QA_HOOK_TOKEN` — masked; or a per-job throwaway value when the app

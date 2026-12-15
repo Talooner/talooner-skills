@@ -332,6 +332,23 @@ git -C "$TMP/gitlab-missing-model" -c user.name=fixture -c user.email=fixture@ex
 git -C "$TMP/gitlab-missing-model" -c user.name=fixture -c user.email=fixture@example.com commit -qm gitlab-missing-model
 expect_verify gitlab-missing-model "$TMP/gitlab-missing-model" 1
 
+make_repo "$ROOT/test/fixtures/clean-repo" "$TMP/opencode-no-headers"
+perl -0pi -e 's/          ANTHROPIC_API_KEY:.*\n/          TALOONER_MODEL_BASE_URL: https:\/\/opencode.ai\/inference\/go\/openai\/v1\n          TALOONER_MODEL: deepseek-v4.1-flash\n          TALOONER_MODEL_API_KEY: \${{ secrets.TALOONER_MODEL_API_KEY }}\n/' "$TMP/opencode-no-headers/.github/workflows/talooner.yml"
+git -C "$TMP/opencode-no-headers" -c user.name=fixture -c user.email=fixture@example.com add -A
+git -C "$TMP/opencode-no-headers" -c user.name=fixture -c user.email=fixture@example.com commit -qm opencode-no-headers
+expect_verify opencode-no-headers "$TMP/opencode-no-headers" 1
+if grep -q 'TALOONER_MODEL_HEADERS' "$TMP/opencode-no-headers.out"; then
+  pass "verify names missing OpenCode Go headers"
+else
+  bad "verify does not name missing OpenCode Go headers"
+fi
+
+cp -R "$TMP/opencode-no-headers" "$TMP/opencode-with-headers"
+perl -0pi -e 's/(          TALOONER_MODEL_API_KEY:.*\n)/$1          TALOONER_MODEL_HEADERS: x-opencode-session=talooner-\${{ github.run_id }}\n/' "$TMP/opencode-with-headers/.github/workflows/talooner.yml"
+git -C "$TMP/opencode-with-headers" -c user.name=fixture -c user.email=fixture@example.com add -A
+git -C "$TMP/opencode-with-headers" -c user.name=fixture -c user.email=fixture@example.com commit -qm opencode-with-headers
+expect_verify opencode-with-headers "$TMP/opencode-with-headers" 0
+
 key=$(make_key 86400 "ai_review")
 out=$(TALOONER_LICENSE_KEY="$key" "$DECODE" 2>/dev/null) && rc=0 || rc=$?
 if [ "$rc" -eq 0 ] && grep -q '^ai_review=yes$' <<<"$out" && grep -q '^expired=no$' <<<"$out"; then

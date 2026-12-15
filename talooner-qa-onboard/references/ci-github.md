@@ -38,7 +38,9 @@ then composes and runs in the same job: both steps see the same app.
           docker run --rm --network host -v "$PWD:/repo" -w /repo \
             $(env | grep -o '^GITHUB_[A-Z_]*' | sed 's/^/-e /') \
             -v "$GITHUB_EVENT_PATH:$GITHUB_EVENT_PATH:ro" \
-            -e TALOONER_PROVIDER=github -e TALOONER_LICENSE_KEY -e ANTHROPIC_API_KEY -e TALOONER_MODEL \
+            -e TALOONER_PROVIDER=github -e TALOONER_LICENSE_KEY \
+            -e ANTHROPIC_API_KEY -e TALOONER_MODEL_BASE_URL -e TALOONER_MODEL \
+            -e TALOONER_MODEL_API_KEY -e TALOONER_MODEL_HEADERS \
             -e CDM_URL -e CDM_TOKEN \
             -e TALOONER_QA_PREVIEW_URL -e TALOONER_QA_HOOK_TOKEN -e TALOONER_QA_CACHE_DIR \
             ghcr.io/talooner/talooner-runner:1.4.0 qa --out qa-out --unclear yes
@@ -46,7 +48,10 @@ then composes and runs in the same job: both steps see the same app.
           GITHUB_TOKEN: ${{ github.token }}
           TALOONER_LICENSE_KEY: ${{ secrets.TALOONER_LICENSE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TALOONER_MODEL_BASE_URL: ${{ vars.TALOONER_MODEL_BASE_URL }}
           TALOONER_MODEL: ${{ vars.TALOONER_MODEL }}
+          TALOONER_MODEL_API_KEY: ${{ secrets.TALOONER_MODEL_API_KEY }}
+          TALOONER_MODEL_HEADERS: x-opencode-session=talooner-${{ github.repository }}-${{ github.run_id }}
           CDM_URL: ${{ vars.CDM_URL }}
           CDM_TOKEN: ${{ secrets.CDM_TOKEN }}
       - name: run
@@ -69,7 +74,9 @@ then composes and runs in the same job: both steps see the same app.
   deployed preview, drop the start step, set `TALOONER_QA_PREVIEW_URL` to the
   preview and make the token a repository secret.
 - `--network host` lets both containers reach the app on `localhost`.
-- Use the provider key and model the review uses; match its env names.
+- Use the provider key and model the review uses; match its env names. OpenCode
+  Go also needs `TALOONER_MODEL_BASE_URL`, `TALOONER_MODEL_API_KEY` and
+  `TALOONER_MODEL_HEADERS`.
 - `--fail` exits `3` on a failed or not-run scenario; `continue-on-error` keeps
   the workflow green while QA is advisory.
 - Publish `qa-out/junit.xml` with a test-report action if the repository uses

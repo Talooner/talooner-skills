@@ -21,8 +21,18 @@ agent reads the repository locally, only with your consent.
 
 - Docker.
 - A Talooner license that includes AI review.
-- An AI review key: Anthropic, OpenAI, or any OpenAI-compatible endpoint.
-- A context decision model key: SubQ Snap (recommended) or Jev.
+- An AI review key: Anthropic, OpenAI, or any OpenAI-compatible endpoint,
+  including an [OpenCode Go](https://opencode.ai/) subscription you already pay
+  for.
+- A context decision model key: [SubQ Snap](https://subq.ai/) (recommended) or
+  [Jev](https://typesafe.ai/).
+
+For OpenCode Go, use the subscription endpoint
+`https://opencode.ai/inference/go/openai/v1` as `TALOONER_MODEL_BASE_URL`, a
+paid Go model id as `TALOONER_MODEL` (for example `deepseek-v4.1-flash`), your
+OpenCode key as `TALOONER_MODEL_API_KEY`, and
+`TALOONER_MODEL_HEADERS=x-opencode-session=<per-run id>`. The `/go` path bills
+your subscription; `/openai` bills workspace balance.
 
 ## Install
 
