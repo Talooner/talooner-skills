@@ -88,20 +88,32 @@ Question: "Which model provider should AI review use?"
 - OpenAI: `OPENAI_API_KEY` plus `TALOONER_MODEL`.
 - OpenAI-compatible: `TALOONER_MODEL_BASE_URL`, `TALOONER_MODEL`,
   `TALOONER_MODEL_API_KEY`.
+- OpenCode Go (already-paid subscription): `TALOONER_MODEL_BASE_URL=https://opencode.ai/inference/go/openai/v1`,
+  `TALOONER_MODEL` (a paid Go model id, e.g. `deepseek-v4.1-flash`),
+  `TALOONER_MODEL_API_KEY` (your OpenCode key; a service-account key works in
+  CI), and `TALOONER_MODEL_HEADERS=x-opencode-session=<per-run id>`. Use the
+  `/inference/go` path: `/inference/openai` bills workspace balance instead of
+  the subscription. The header is required on every request; missing or empty
+  returns HTTP 400. Free-tier model ids return HTTP 403 to non-OpenCode
+  clients. Current paid models are listed at
+  `https://opencode.ai/inference/go/v1/models`.
 
 Ask for the provider's exact model id. Do not infer it from another provider's
 catalog, and do not assume the config sanity check calls the model; it does not.
-Ask the user to export the key in the shell. Do not take the value in chat.
-Explain that the provider bills the calls, not Talooner. Stop if no key is
-present.
+Ask the user to export the key (and `TALOONER_MODEL_HEADERS` for OpenCode Go) in
+the shell. Do not take the value in chat. Explain that the provider bills the
+calls, not Talooner; with OpenCode Go the calls are covered by the subscription
+the user already pays for. Stop if no key is present.
 
 ## 4. Context decision model
 
 Question: "Which context decision model will you use?"
 
-- **SubQ Snap (recommended)** — `CDM_URL=https://api.subq.ai/v1/systemone`,
-  backend `subq`, default model `subq-snap-preview`.
-- **Jev** — `CDM_URL=https://api.typesafe.ai/v1/systemone`.
+- **SubQ Snap (recommended)** — [SubQ](https://subq.ai/),
+  `CDM_URL=https://api.subq.ai/v1/systemone`, backend `subq`, default model
+  `subq-snap-preview`.
+- **Jev** — [Jev](https://typesafe.ai/),
+  `CDM_URL=https://api.typesafe.ai/v1/systemone`.
 
 Ask the user to export `CDM_URL` and `CDM_TOKEN`, and optionally `CDM_MODEL`.
 Explain SubQ data retention: turn on zero data retention before it sees real

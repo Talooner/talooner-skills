@@ -126,5 +126,6 @@ cluster. A push only warns, never fails the job.
 ## Variables
 
 Reused from the review: `TALOONER_LICENSE_KEY`, `GITLAB_TOKEN`, the model key,
-`TALOONER_MODEL`, `CDM_URL`, `CDM_TOKEN`. Add `TALOONER_QA_HOOK_TOKEN` as a masked
-variable only for a deployed preview.
+`TALOONER_MODEL_BASE_URL`, `TALOONER_MODEL`, `TALOONER_MODEL_HEADERS`,
+`CDM_URL`, `CDM_TOKEN`. Add `TALOONER_QA_HOOK_TOKEN` as a masked variable only
+for a deployed preview.

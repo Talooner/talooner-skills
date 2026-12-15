@@ -199,7 +199,8 @@ Never delete a block or a check to make it pass.
 ## Step 9 — variables checklist
 
 Names only. Compose reuses the review's: `TALOONER_LICENSE_KEY`, the model key,
-`TALOONER_MODEL`, `CDM_URL`, `CDM_TOKEN`, the forge token. QA adds:
+`TALOONER_MODEL_BASE_URL`, `TALOONER_MODEL`, `TALOONER_MODEL_HEADERS`,
+`CDM_URL`, `CDM_TOKEN`, the forge token. QA adds:
 
 - `TALOONER_QA_PREVIEW_URL` — the app as the jobs reach it.
 - `TALOONER_QA_HOOK_TOKEN` — masked; or a per-job throwaway value when the app

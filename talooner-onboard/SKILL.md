@@ -200,11 +200,11 @@ Changes here wait for a review before merge.
 
 ## AI review
 
-on — provider: <anthropic|openai|openai-compatible>, model: <id>
+on — provider: <anthropic|openai|openai-compatible|opencode-go>, model: <id>
 
 ## Decision model
 
-on — SubQ Snap (or Jev)
+on — SubQ Snap (https://subq.ai/) or Jev (https://typesafe.ai/)
 
 ## AI review units
 
@@ -432,6 +432,13 @@ GitHub Actions:
   approval.
 - Add the chosen model and decision-model env. Use the provider's exact model id;
   do not infer it from another provider's catalog.
+- For OpenCode Go (an existing paid subscription), use
+  `TALOONER_MODEL_BASE_URL=https://opencode.ai/inference/go/openai/v1`, a paid
+  Go model id in `TALOONER_MODEL`, `TALOONER_MODEL_API_KEY`, and
+  `TALOONER_MODEL_HEADERS: x-opencode-session=talooner-${{ github.repository }}-${{ github.run_id }}`
+  in the review job. The snippet does not include the headers line; add it, or
+  the endpoint returns HTTP 400. `/openai` in the base URL bills workspace
+  balance instead of the Go subscription.
 - Do not use a team `do require` with `GITHUB_TOKEN`; it fails with a 422. Use
   `do assign` or a user target, unless the user supplies a PAT/GitHub App.
 - Add `TALOONER_ADVICE_MODE: "1"` when chosen.
@@ -462,6 +469,12 @@ GitLab CI:
 - Add `TALOONER_ADVICE_MODE: "1"` under the review job when chosen.
 - Model, decision-model and license values are CI/CD variables; do not hardcode
   them.
+- For OpenCode Go, set `TALOONER_MODEL_BASE_URL` to
+  `https://opencode.ai/inference/go/openai/v1`, `TALOONER_MODEL` to a paid Go
+  model id, `TALOONER_MODEL_API_KEY` (masked) to the OpenCode key, and
+  `TALOONER_MODEL_HEADERS: "x-opencode-session=talooner-$CI_PROJECT_PATH-$CI_PIPELINE_ID"`
+  in the review job. Missing headers return HTTP 400; `/openai` bills workspace
+  balance instead of the subscription.
 
 Details: `references/ci-github.md` and `references/ci-gitlab.md`.
 
@@ -505,11 +518,15 @@ GitHub Actions secrets:
 
 GitHub Actions variables:
 
-- `TALOONER_MODEL_BASE_URL` (OpenAI-compatible only)
+- `TALOONER_MODEL_BASE_URL` (OpenAI-compatible and OpenCode Go)
 - `TALOONER_MODEL`
+- `TALOONER_MODEL_HEADERS` (OpenCode Go only; set the per-run value in the review job env)
 - `CDM_URL`
 - `CDM_MODEL` (optional)
 - `TALOONER_CDM_MIN_CONFIDENCE` (optional)
+
+Decision model providers: [SubQ Snap](https://subq.ai/) (recommended) or
+[Jev](https://typesafe.ai/).
 
 GitHub settings:
 
@@ -527,6 +544,7 @@ GitLab variables:
 
 - `TALOONER_MODEL_BASE_URL`
 - `TALOONER_MODEL`
+- `TALOONER_MODEL_HEADERS` (OpenCode Go only; set the per-run value in the review job)
 - `CDM_URL`
 - `CDM_MODEL`
 - `TALOONER_CDM_MIN_CONFIDENCE`

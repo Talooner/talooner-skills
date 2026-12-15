@@ -88,9 +88,17 @@ Plain:
 
 - `TALOONER_MODEL_BASE_URL`
 - `TALOONER_MODEL`
+- `TALOONER_MODEL_HEADERS` (OpenCode Go only; set a per-run value in the review job, e.g. `TALOONER_MODEL_HEADERS: "x-opencode-session=talooner-$CI_PROJECT_PATH-$CI_PIPELINE_ID"`)
 - `CDM_URL`
 - `CDM_MODEL`
 - `TALOONER_CDM_MIN_CONFIDENCE`
+
+For OpenCode Go, set `TALOONER_MODEL_BASE_URL` to
+`https://opencode.ai/inference/go/openai/v1`, `TALOONER_MODEL` to a paid Go model
+id (e.g. `deepseek-v4.1-flash`), `TALOONER_MODEL_API_KEY` (masked) to your
+OpenCode key, and the `TALOONER_MODEL_HEADERS` header in the review job. The
+header is required or the endpoint returns HTTP 400; `/openai` in the base URL
+bills workspace balance instead of the subscription.
 
 Add `TALOONER_ADVICE_MODE: "1"` under the review job's `variables:` when advice
 mode was chosen.

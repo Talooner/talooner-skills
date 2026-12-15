@@ -266,7 +266,7 @@ if [ -n "$provider" ] && [ -n "$token" ]; then
   if docker run --rm \
     -e TALOONER_LICENSE_KEY -e TALOONER_PROVIDER \
     -e GITHUB_TOKEN -e GITLAB_TOKEN \
-    -e TALOONER_MODEL_BASE_URL -e TALOONER_MODEL -e TALOONER_MODEL_API_KEY \
+    -e TALOONER_MODEL_BASE_URL -e TALOONER_MODEL -e TALOONER_MODEL_API_KEY -e TALOONER_MODEL_HEADERS \
     -e ANTHROPIC_API_KEY -e OPENAI_API_KEY \
     -e CDM_URL -e CDM_TOKEN -e CDM_MODEL \
     "$RUNNER_IMAGE" config >"$out" 2>&1; then
@@ -296,6 +296,9 @@ if [ -n "$ci_github" ]; then
   elif grep -Eq -- "--entrypoint tln $(image_re "$RUNNER_IMAGE") test" "$ci_github"; then ok "GitHub rules use pinned image"; else bad "GitHub rules image is not $RUNNER_IMAGE"; fi
   if grep -q 'TALOONER_LICENSE_KEY' "$ci_github"; then ok "GitHub license key is wired"; else bad "GitHub license key is not wired"; fi
   if grep -Eq 'ANTHROPIC_API_KEY|OPENAI_API_KEY|TALOONER_MODEL_API_KEY|TALOONER_MODEL_BASE_URL' "$ci_github"; then ok "GitHub model env is wired"; else bad "GitHub model env is not wired"; fi
+  if grep -q 'opencode.ai/inference/go' "$ci_github"; then
+    if grep -q 'TALOONER_MODEL_HEADERS' "$ci_github"; then ok "GitHub OpenCode Go headers are wired"; else bad "GitHub OpenCode Go needs TALOONER_MODEL_HEADERS=x-opencode-session=<per-run id>"; fi
+  fi
   if grep -q 'CDM_URL' "$ci_github" && grep -q 'CDM_TOKEN' "$ci_github"; then ok "GitHub decision-model env is wired"; else bad "GitHub decision-model env is not wired"; fi
 fi
 
@@ -316,6 +319,9 @@ if [ -n "$ci_gitlab" ]; then
   fi
   if grep -q 'TALOONER_LICENSE_KEY' "$ci_gitlab"; then ok "GitLab license key is wired"; else bad "GitLab license key is not wired"; fi
   if grep -Eq 'ANTHROPIC_API_KEY|OPENAI_API_KEY|TALOONER_MODEL_API_KEY|TALOONER_MODEL_BASE_URL' "$ci_gitlab"; then ok "GitLab model env is wired"; else bad "GitLab model env is not wired"; fi
+  if grep -q 'opencode.ai/inference/go' "$ci_gitlab"; then
+    if grep -q 'TALOONER_MODEL_HEADERS' "$ci_gitlab"; then ok "GitLab OpenCode Go headers are wired"; else bad "GitLab OpenCode Go needs TALOONER_MODEL_HEADERS=x-opencode-session=<per-run id>"; fi
+  fi
   if grep -q 'CDM_URL' "$ci_gitlab" && grep -q 'CDM_TOKEN' "$ci_gitlab"; then ok "GitLab decision-model env is wired"; else bad "GitLab decision-model env is not wired"; fi
 fi
 
