@@ -114,10 +114,15 @@ unpinned image.
 `talooner-qa-onboard` carries the same one. The release job fails unless the tag
 without its `v` equals that value, so a tag and the metadata never drift.
 
+The major and minor versions are shared with `talooner` and `talooner-runner`: a
+major or minor release tags all three repos the same `vX.Y.0` (for example `v1.5.0`),
+while a patch release tags only the repo that changed (`talooner` can stay at
+`v1.4.4` when this repo is `v1.4.5`).
+
 `metadata.runner_version` and `RUNNER_VERSION` in each skill's
 `scripts/common.sh` must agree, and so must `metadata.qa_version` and
 `QA_VERSION` in `talooner-qa-onboard`; `scripts/check-skill.sh` enforces it.
-Bump them when a runner or QA release lands.
+Bump them in a skill release when adopting a new runner or QA release.
 
 ## What it will not do
 
